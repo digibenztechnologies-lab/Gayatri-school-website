@@ -1,0 +1,38 @@
+# Dependencies and build output
+node_modules/
+.pnpm-store/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+/next-env.d.ts
+
+# Local settings and credentials
+.vercel/
+.env*
+!.env.example
+!.env.*.example
+.npmrc
+.netrc
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*credentials*.json
+*service-account*.json
+
+# School records, local material and QA output
+/public/documents/
+/documents/
+/private/
+/screenshots/
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.csv
+.DS_Store
