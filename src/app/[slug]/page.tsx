@@ -45,7 +45,7 @@ function Portrait() {
 
 function About() {
   return <div className="section container">
-    <div className="welcome-grid"><figure className="welcome-figure"><Image src={images.campus} alt="Illustrative campus courtyard" fill sizes="(max-width: 768px) 100vw, 50vw" /><figcaption>Illustrative image</figcaption></figure>
+    <div className="welcome-grid"><figure className="welcome-figure"><Image src={images.campus} alt="Illustrative campus courtyard" fill sizes="(max-width: 768px) 100vw, 50vw" /></figure>
       <section><p className="eyebrow">Established {school.established}</p><h2>School Overview</h2><p>{school.introduction}</p><p>Gayatri Public School is an English-medium, co-educational school serving Nursery to Class VIII in Chhainsa, Ballabhgarh.</p></section>
     </div>
     <section id="vision" className="page-section"><h2>Vision &amp; Mission</h2><div className="two-grid">

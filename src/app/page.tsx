@@ -40,7 +40,7 @@ export default function HomePage() {
       </Link>)}
     </nav>
     <section className="container section welcome-grid">
-      <figure className="welcome-figure"><Image src={images.classroom} alt="Teacher leading a classroom lesson" fill sizes="(max-width: 768px) 100vw, 48vw" /><figcaption>Illustrative image</figcaption></figure>
+      <figure className="welcome-figure"><Image src={images.classroom} alt="Teacher leading a classroom lesson" fill sizes="(max-width: 768px) 100vw, 48vw" /></figure>
       <div>
         <SectionsHeading label="Welcome to Gayatri" title="Gayatri Public School, Chhainsa" />
         <p>{school.introduction}</p>
