@@ -253,6 +253,18 @@ small { font-size: .875rem; }
 .footer p { margin-bottom: 8px; }
 .footer p, .footer ul { font-size: .86rem; }
 .footer-motto { color: var(--bright-gold); }
+.footer-social { margin-top: 18px; }
+.footer-social h3 { color: white; font-size: 1rem; margin-bottom: 9px; }
+.social-icons { display: flex; flex-wrap: wrap; gap: 8px; }
+.social-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 7px; color: white; }
+.social-icon svg { width: 19px; height: 19px; }
+.social-instagram { background: linear-gradient(145deg, #833ab4, #c13584 48%, #e1306c 70%, #f77737); }
+.social-facebook { background: #1877f2; }
+.social-linkedin { background: #0a66c2; }
+.social-youtube { background: #ff0000; }
+.social-unlinked { opacity: .72; }
+.footer .social-icon:hover { text-decoration: none; }
+.footer a.social-icon:hover { filter: brightness(1.15); }
 .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
 .footer-contact li { display: flex; align-items: baseline; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
 .footer-contact svg { flex: none; align-self: flex-start; margin-top: 3px; color: var(--bright-gold); }

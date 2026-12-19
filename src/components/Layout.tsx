@@ -4,6 +4,7 @@ import { Clock3, FileText, Mail, MapPin, Phone } from 'lucide-react';
 import { images } from '@/data/images';
 import { school } from '@/data/school';
 import { Navigation } from './Navigation';
+import { FooterSocial } from './FooterSocial';
 
 export function Header() {
   return <>
@@ -49,6 +50,7 @@ export function Footer() {
         <p>Established {school.established}</p>
         <p lang="sa" className="footer-motto">{school.motto}</p>
         <p>English-medium, co-educational school serving Nursery to Class VIII in Chhainsa.</p>
+        <FooterSocial />
       </div>
       <div><h2>Explore</h2><ul>{quickLinks.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></div>
       <div><h2>School Documents</h2><ul>{documentLinks.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></div>
