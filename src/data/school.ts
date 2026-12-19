@@ -75,7 +75,7 @@ export const metadataByPage = {
   admissions: ['Admissions', 'Find out how to enquire about admission to Gayatri Public School, Chhainsa.'],
   facilities: ['Facilities', 'Find information about the school’s classrooms, activities, sports and facilities.'],
   faculty: ['Faculty', 'Find school-approved staff and teaching information.'],
-  gallery: ['Photo Gallery', 'Explore illustrative images of campus, classroom activities and school life.'],
+  gallery: ['Photo Gallery', 'Images of campus, classroom activities and school life.'],
   'public-disclosure': ['Public Disclosure & School Information', 'Find school information, document availability, staff details and infrastructure updates.'],
   notices: ['Notices & Announcements', 'Check for the latest school notices and announcements.'],
   'fee-structure': ['Fee Structure', 'Find the school’s approved fee information and office contact details.'],

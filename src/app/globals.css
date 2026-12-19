@@ -85,6 +85,8 @@ small { font-size: .875rem; }
 
 .hero { position: relative; isolation: isolate; min-height: 545px; background: var(--navy); color: white; }
 .hero-image, .inner-hero-image { object-fit: cover; object-position: center 53%; }
+.hero-image { opacity: 0; transition: opacity .65s ease-in-out; }
+.hero-image.is-active { opacity: 1; }
 .hero-shade, .inner-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #051936f5 0%, #081f45e3 27%, #08214790 59%, #081f4528 100%); }
 .hero-inner { position: relative; display: flex; align-items: center; min-height: inherit; padding-top: 52px; padding-bottom: 87px; }
 .hero-copy { max-width: 780px; }
@@ -96,7 +98,6 @@ small { font-size: .875rem; }
 .hero-controls { position: absolute; bottom: 69px; right: 0; display: flex; align-items: center; gap: 10px; font-size: .8rem; }
 .hero-controls button, .lightbox button { display: grid; place-items: center; color: white; width: 42px; height: 42px; border: 1px solid #ffffff8c; border-radius: 4px; background: #071a37b0; }
 .hero-controls button:hover, .lightbox button:hover { background: var(--blue); }
-.hero-caption { font-size: .74rem; padding: 3px 7px; background: #061b40d9; border-radius: 3px; }
 .quick-links { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; z-index: 2; margin-top: -43px; border-top: 3px solid var(--gold); border-radius: 5px; background: white; box-shadow: 0 8px 28px #08265b17; }
 .quick-links a { display: flex; align-items: center; gap: 13px; min-height: 92px; padding: 15px 18px; border-right: 1px solid var(--line); }
 .quick-links a:last-child { border-right: 0; }
@@ -185,7 +186,6 @@ small { font-size: .875rem; }
 .inner-shade { background: linear-gradient(90deg,#061b40fa,#061b40bd 65%,#061b4066); }
 .inner-hero h1 { color: white; font-size: clamp(2.25rem, 5vw, 4.15rem); max-width: 950px; }
 .inner-hero p { margin: 0; max-width: 670px; color: #e9effc; }
-.inner-image-caption { position: absolute; right: max(17px, calc((100% - 1280px) / 2)); bottom: 10px; padding: 3px 7px; border-radius: 3px; background: #061b40e8; color: white; font-size: .75rem; }
 .breadcrumb { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; color: #eef2fb; font-size: .83rem; }
 .breadcrumb a { color: var(--bright-gold); text-decoration: underline; text-underline-offset: 3px; }
 .page-section { margin-top: 48px; }
@@ -306,15 +306,15 @@ small { font-size: .875rem; }
   .brand small { font-size: .68rem; }
   .brand-end .button { min-height: 40px; padding: 6px 7px; font-size: .7rem; max-width: 83px; }
   .brand-motto { display: none; }
-  .hero { min-height: 550px; }
-  .hero-image { object-position: 62% center; }
-  .hero-shade { background: linear-gradient(90deg,#061b40f0,#061b40ba 70%,#061b4085); }
-  .hero-inner { align-items: start; padding-top: 48px; padding-bottom: 130px; }
+  .hero { min-height: 0; }
+  .hero-image, .inner-hero-image { height: 56.25vw !important; bottom: auto !important; object-fit: contain; object-position: center; }
+  .hero-shade, .inner-shade { top: 56.25vw; background: var(--navy); }
+  .hero-inner { min-height: 0; align-items: start; padding-top: calc(56.25vw + 24px); padding-bottom: 106px; }
   .hero h1 { font-size: clamp(2.2rem, 8.6vw, 3.55rem); margin-bottom: 18px; }
   .hero h1 br { display: none; }
   .hero-description { font-size: .95rem; }
   .hero .button { padding-inline: 11px; font-size: .8rem; }
-  .hero-controls { bottom: 62px; }
+  .hero-controls { bottom: 52px; }
   .hero-controls button { width: 37px; height: 37px; }
   .quick-links { margin-top: -39px; }
   .quick-links a { padding: 10px 8px; gap: 7px; min-height: 70px; }
@@ -334,7 +334,7 @@ small { font-size: .875rem; }
   .portrait-page { max-width: 305px; }
   .admission-banner-inner { flex-direction: column; align-items: start; }
   .admission-banner { padding-block: 35px; }
-  .inner-hero-content { padding-block: 40px 47px; }
+  .inner-hero-content { padding-block: calc(56.25vw + 20px) 32px; }
   .disclosure-nav { position: static; }
   .document-table th, .document-table td { padding: 9px 8px; }
   .document-name { align-items: start; }

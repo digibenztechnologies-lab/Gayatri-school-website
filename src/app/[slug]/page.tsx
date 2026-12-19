@@ -6,7 +6,7 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { DocumentTable, InfoTable, publishedPdf } from '@/components/Documents';
 import { Enquiry } from '@/components/Enquiry';
 import { Gallery } from '@/components/Media';
-import { AdmissionBanner, ContactDetails, FacilitiesList, InnerHero, MapPanel, NoticeBoard, Values, Wings } from '@/components/SchoolSections';
+import { AdmissionBanner, ContactDetails, InnerHero, MapPanel, NoticeBoard, Values, Wings } from '@/components/SchoolSections';
 import { academicDocuments, certificates, faculty, infrastructure, staffSummary, transferCertificates } from '@/data/documents';
 import { images } from '@/data/images';
 import { principalMessage } from '@/data/principal';
@@ -119,10 +119,29 @@ function Disclosure() {
       <section id="general"><h2>General Information</h2><InfoTable title="General school information" rows={general} /></section>
       <section id="certificates" className="page-section"><h2>Documents and Certificates</h2><DocumentTable title="Documents and certificates" documents={certificates} /></section>
       <section id="academic-documents" className="page-section"><h2>Academic and Administrative Documents</h2><DocumentTable title="Academic and administrative documents" documents={academicDocuments.slice(0, 9)} /><p>Class X and XII board results are not applicable to this Nursery–VIII school.</p></section>
-      <section id="staff" className="page-section"><h2>Staff Information</h2><InfoTable title="Staff information" rows={[{ label: 'Principal qualification', value: school.qualification }, ...staffSummary]} /></section>
-      <section id="infrastructure" className="page-section"><h2>Infrastructure Information</h2><InfoTable title="Infrastructure information" rows={infrastructure} /></section>
+      <section id="staff" className="page-section"><h2>Staff Information</h2><InfoTable title="Staff information" pendingPdf rows={[{ label: 'Principal qualification', value: school.qualification }, ...staffSummary]} /></section>
+      <section id="infrastructure" className="page-section"><h2>Infrastructure Information</h2><InfoTable title="Infrastructure information" pendingPdf rows={infrastructure} /></section>
     </div>
   </div>;
+}
+
+const learningSpaces = [
+  ['Peaceful and Positive Learning', 'A welcoming, orderly atmosphere helps students feel comfortable, respected and ready to learn.'],
+  ['Academic Excellence', 'Lessons encourage conceptual understanding, steady academic progress and attention to each student’s learning needs.'],
+  ['Holistic Development', 'Academic learning is complemented by opportunities to develop interests, character and personality.'],
+  ['Creative and Sporting Activities', 'Creative pursuits, cultural programmes and sports give students opportunities to participate and build teamwork.'],
+  ['Student Friendly Learning', 'Learning experiences encourage questions, creativity, collaboration and active participation.'],
+  ['Confidence and Responsibility', 'Everyday school life supports communication, discipline, confidence and responsible behaviour.'],
+];
+
+function Facilities() {
+  return <section className="section container">
+    <h2>Learning Spaces and Activities</h2>
+    <p className="section-copy">The school aims to support learning and personal growth through a positive, participatory environment.</p>
+    <div className="facility-grid">{learningSpaces.map(([title, description]) =>
+      <article className="wing-card" key={title}><h3>{title}</h3><p>{description}</p></article>
+    )}</div>
+  </section>;
 }
 
 function StaffDirectory() {
@@ -168,7 +187,7 @@ function PageContent({ slug }: { slug: SchoolPage }) {
     case 'academics': return <Academics />;
     case 'admissions': return <Admissions />;
     case 'public-disclosure': return <Disclosure />;
-    case 'facilities': return <section className="section container"><h2>Learning Spaces and Activities</h2><FacilitiesList /></section>;
+    case 'facilities': return <Facilities />;
     case 'faculty': return <StaffDirectory />;
     case 'gallery': return <section className="section container"><Gallery /></section>;
     case 'notices': return <section className="section container"><NoticeBoard /></section>;

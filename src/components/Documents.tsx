@@ -9,7 +9,7 @@ export function publishedPdf(file?: SchoolDocument['file']) {
 
 export function DocumentStatus({ file, applicable }: { file?: string; applicable?: boolean }) {
   if (file) return <span className="doc-status available">Available</span>;
-  return <span className="doc-status">{applicable === false ? 'Not applicable' : 'Document awaiting update'}</span>;
+  return <span className="doc-status">{applicable === false ? 'Not applicable' : 'PDF'}</span>;
 }
 
 export function DocumentTable({ documents, title }: { documents: SchoolDocument[]; title: string }) {
@@ -35,9 +35,9 @@ export function DocumentTable({ documents, title }: { documents: SchoolDocument[
   </table>;
 }
 
-export function InfoTable({ rows, title }: { rows: { label: string; value: string }[]; title: string }) {
+export function InfoTable({ rows, title, pendingPdf = false }: { rows: { label: string; value: string }[]; title: string; pendingPdf?: boolean }) {
   return <table className="document-table info-table">
     <caption className="sr-only">{title}</caption>
-    <tbody>{rows.map(({ label, value }) => <tr key={label}><th scope="row">{label}</th><td>{value || <span className="pending-text">Awaiting school confirmation</span>}</td></tr>)}</tbody>
+    <tbody>{rows.map(({ label, value }) => <tr key={label}><th scope="row">{label}</th><td>{value || (pendingPdf ? <span className="doc-status">PDF</span> : <span className="pending-text">Awaiting school confirmation</span>)}</td></tr>)}</tbody>
   </table>;
 }

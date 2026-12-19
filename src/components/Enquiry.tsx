@@ -28,7 +28,7 @@ export function Enquiry() {
     </div>
     <label>Message (optional)<textarea name="message" rows={4} maxLength={700} /></label>
     <label className="consent"><input type="checkbox" name="consent" required /><span>I agree to share these details with the school for this enquiry. <Link href="/privacy-policy">Read the privacy policy.</Link></span></label>
-    <button className="button button-navy" type="submit">Prepare Email Enquiry</button>
+    <button className="button button-navy" type="submit">Submit</button>
     <div aria-live="polite">{draft && <p><a className="button button-gold" href={draft}><Mail size={18} />Open Email Draft</a></p>}</div>
   </form>;
 }

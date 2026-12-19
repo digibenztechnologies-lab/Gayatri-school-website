@@ -64,7 +64,7 @@ export function Footer() {
     </div>
     <div className="container footer-bottom">
       <span>© {new Date().getFullYear()} {school.name}. All Rights Reserved.</span>
-      <div><Link href="/privacy-policy">Privacy Policy</Link><Link href="/sitemap">Sitemap</Link></div>
+      <div><Link href="/privacy-policy">Privacy Policy</Link></div>
     </div>
   </footer>;
 }

@@ -14,7 +14,7 @@ export function SectionsHeading({ label, title, copy }: { label?: string; title:
   </header>;
 }
 
-export function InnerHero({ title, image = images.campus, copy, illustrative = true }: { title: string; image?: string; copy?: string; illustrative?: boolean }) {
+export function InnerHero({ title, image = images.campus, copy }: { title: string; image?: string; copy?: string }) {
   return <section className="inner-hero">
     <Image src={image} alt="" fill sizes="100vw" className="inner-hero-image" preload />
     <div className="inner-shade" />
@@ -23,7 +23,6 @@ export function InnerHero({ title, image = images.campus, copy, illustrative = t
       <h1>{title}</h1>
       {copy && <p>{copy}</p>}
     </div>
-    {illustrative && <span className="inner-image-caption">Illustrative image</span>}
   </section>;
 }
 

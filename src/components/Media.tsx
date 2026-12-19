@@ -2,19 +2,23 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { gallery, galleryCategories, heroImages, type GalleryItem } from '@/data/images';
 import { school } from '@/data/school';
 
 export function Hero() {
   const [index, setIndex] = useState(0);
-  const image = heroImages[index];
+  useEffect(() => {
+    if (heroImages.length < 2) return;
+    const timer = window.setTimeout(() => setIndex(current => (current + 1) % heroImages.length), 5000);
+    return () => window.clearTimeout(timer);
+  }, [index]);
   function step(offset: number) {
     setIndex(current => (current + offset + heroImages.length) % heroImages.length);
   }
   return <section className="hero" aria-labelledby="hero-heading">
-    <Image src={image.src} alt={image.alt} fill preload={index === 0} sizes="100vw" quality={85} className="hero-image" />
+    {heroImages.map((image, position) => <Image key={image.src} src={image.src} alt={image.alt} aria-hidden={position !== index} fill preload={position === 0} loading={position === 0 ? undefined : 'eager'} sizes="100vw" quality={85} className={position === index ? 'hero-image is-active' : 'hero-image'} />)}
     <div className="hero-shade" />
     <div className="container hero-inner">
       <div className="hero-copy">
@@ -28,10 +32,9 @@ export function Hero() {
         </div>
       </div>
       <div className="hero-controls">
-        <span className="hero-caption">{image.illustrative && 'Illustrative image'}</span>
         {heroImages.length > 1 && <>
           <button type="button" aria-label="Previous hero image" onClick={() => step(-1)}><ChevronLeft /></button>
-          <span aria-live="polite" aria-label={`Image ${index + 1} of ${heroImages.length}`}>{index + 1} / {heroImages.length}</span>
+          <span aria-label={`Image ${index + 1} of ${heroImages.length}`}>{index + 1} / {heroImages.length}</span>
           <button type="button" aria-label="Next hero image" onClick={() => step(1)}><ChevronRight /></button>
         </>}
       </div>
@@ -61,7 +64,7 @@ export function Gallery({ preview = false }: { preview?: boolean }) {
     </button>;
   }
   return <>
-    {gallery.some(photo => photo.published && photo.illustrative) && <p className="media-note">Illustrative images of campus, classroom activities and school life.</p>}
+    {gallery.some(photo => photo.published && photo.illustrative) && <p className="media-note">Images of campus, classroom activities and school life.</p>}
     {!preview && <div className="filters" role="group" aria-label="Filter gallery">{galleryCategories.map(label => <button key={label} type="button" aria-pressed={label === category} onClick={() => { setCategory(label); setIndex(0); }}>{label}</button>)}</div>}
     {items.length ? <div className="gallery-grid">{items.map(card)}</div> : <p className="empty-state">No images are available in this category.</p>}
     <dialog className="lightbox" ref={dialog} aria-label="Gallery image viewer" onClose={() => trigger.current?.focus()} onClick={event => {
@@ -80,7 +83,7 @@ export function Gallery({ preview = false }: { preview?: boolean }) {
         }}><Image src={item.src} alt={item.alt} fill sizes="90vw" /></div>
         <div className="lightbox-caption">
           <button type="button" aria-label="Previous image" disabled={items.length < 2} onClick={() => step(-1)}><ChevronLeft /></button>
-          <p aria-live="polite">{item.title} · {index + 1} / {items.length}{item.date && <small>{item.date}</small>}{item.illustrative && <small>Illustrative image</small>}</p>
+          <p aria-live="polite">{item.title} · {index + 1} / {items.length}{item.date && <small>{item.date}</small>}</p>
           <button type="button" aria-label="Next image" disabled={items.length < 2} onClick={() => step(1)}><ChevronRight /></button>
         </div>
       </div>}
