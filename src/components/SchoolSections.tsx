@@ -14,8 +14,8 @@ export function SectionsHeading({ label, title, copy }: { label?: string; title:
   </header>;
 }
 
-export function InnerHero({ title, image = images.campus, copy }: { title: string; image?: string; copy?: string }) {
-  return <section className="inner-hero">
+export function InnerHero({ title, image = images.campus, copy, className = '' }: { title: string; image?: string; copy?: string; className?: string }) {
+  return <section className={`inner-hero ${className}`.trim()}>
     <Image src={image} alt="" fill sizes="100vw" className="inner-hero-image" preload />
     <div className="inner-shade" />
     <div className="container inner-hero-content">

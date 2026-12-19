@@ -186,6 +186,8 @@ small { font-size: .875rem; }
 .inner-shade { background: linear-gradient(90deg,#061b40fa,#061b40bd 65%,#061b4066); }
 .inner-hero h1 { color: white; font-size: clamp(2.25rem, 5vw, 4.15rem); max-width: 950px; }
 .inner-hero p { margin: 0; max-width: 670px; color: #e9effc; }
+.academics-hero { min-height: 300px; display: flex; align-items: center; }
+.academics-hero .inner-hero-image { object-position: center 30%; }
 .breadcrumb { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; color: #eef2fb; font-size: .83rem; }
 .breadcrumb a { color: var(--bright-gold); text-decoration: underline; text-underline-offset: 3px; }
 .page-section { margin-top: 48px; }
@@ -308,8 +310,10 @@ small { font-size: .875rem; }
   .brand-motto { display: none; }
   .hero { min-height: 0; }
   .hero-image, .inner-hero-image { height: 56.25vw !important; bottom: auto !important; object-fit: contain; object-position: center; }
-  .hero-shade, .inner-shade { top: 56.25vw; background: var(--navy); }
-  .hero-inner { min-height: 0; align-items: start; padding-top: calc(56.25vw + 24px); padding-bottom: 106px; }
+  .hero-image { height: min(85vw, 430px) !important; object-fit: cover; object-position: center 35%; }
+  .hero-shade { background: linear-gradient(180deg, #061b4010 0%, #061b405c 20%, #061b40e8 42%, var(--navy) min(85vw, 430px)); }
+  .inner-shade { top: 56.25vw; background: var(--navy); }
+  .hero-inner { min-height: 0; align-items: start; padding-top: clamp(95px, 27vw, 160px); padding-bottom: 106px; }
   .hero h1 { font-size: clamp(2.2rem, 8.6vw, 3.55rem); margin-bottom: 18px; }
   .hero h1 br { display: none; }
   .hero-description { font-size: .95rem; }
@@ -335,6 +339,10 @@ small { font-size: .875rem; }
   .admission-banner-inner { flex-direction: column; align-items: start; }
   .admission-banner { padding-block: 35px; }
   .inner-hero-content { padding-block: calc(56.25vw + 20px) 32px; }
+  .academics-hero { min-height: 0; display: block; }
+  .academics-hero .inner-hero-image { height: 62vw !important; object-fit: cover; object-position: center 30%; }
+  .academics-hero .inner-shade { top: 62vw; }
+  .academics-hero .inner-hero-content { padding-top: calc(62vw + 20px); }
   .disclosure-nav { position: static; }
   .document-table th, .document-table td { padding: 9px 8px; }
   .document-name { align-items: start; }

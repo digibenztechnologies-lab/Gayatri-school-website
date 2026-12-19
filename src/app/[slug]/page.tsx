@@ -215,7 +215,7 @@ export default async function SchoolPageRoute({ params }: Props) {
   const page = slug as SchoolPage;
   const [title, description] = metadataByPage[page];
   return <>
-    <InnerHero title={title} copy={description} image={page === 'academics' ? images.classroom : undefined} />
+    <InnerHero title={title} copy={description} image={page === 'academics' ? images.classroom : undefined} className={page === 'academics' ? 'academics-hero' : undefined} />
     <PageContent slug={page} />
   </>;
 }
