@@ -182,6 +182,7 @@ small { font-size: .875rem; }
 .placeholder-map .button { margin-top: 13px; }
 
 .inner-hero { position: relative; isolation: isolate; background: var(--navy); color: white; }
+.mobile-hero-slides { display: none; }
 .inner-hero-content { position: relative; padding-block: 55px 65px; }
 .inner-shade { background: linear-gradient(90deg,#061b40fa,#061b40bd 65%,#061b4066); }
 .inner-hero h1 { color: white; font-size: clamp(2.25rem, 5vw, 4.15rem); max-width: 950px; }
@@ -322,6 +323,9 @@ small { font-size: .875rem; }
   .brand-motto { display: none; }
   .hero { min-height: 0; }
   .hero-image, .inner-hero-image { height: 56.25vw !important; bottom: auto !important; object-fit: contain; object-position: center; }
+  .mobile-hero-slides { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 56.25vw; pointer-events: none; }
+  .inner-hero-slide { object-fit: cover; object-position: center; opacity: 0; transition: opacity .65s ease-in-out; }
+  .inner-hero-slide.is-active { opacity: 1; }
   .hero-image { height: min(85vw, 430px) !important; object-fit: cover; object-position: center 35%; }
   .hero-shade { background: linear-gradient(180deg, #061b4010 0%, #061b405c 20%, #061b40e8 42%, var(--navy) min(85vw, 430px)); }
   .inner-shade { top: 56.25vw; background: var(--navy); }

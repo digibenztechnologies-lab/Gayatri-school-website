@@ -2,23 +2,16 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { gallery, galleryCategories, heroImages, type GalleryItem } from '@/data/images';
 import { school } from '@/data/school';
+import { HeroSlideImages, useHeroSlides } from './HeroSlides';
 
 export function Hero() {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    if (heroImages.length < 2) return;
-    const timer = window.setTimeout(() => setIndex(current => (current + 1) % heroImages.length), 5000);
-    return () => window.clearTimeout(timer);
-  }, [index]);
-  function step(offset: number) {
-    setIndex(current => (current + offset + heroImages.length) % heroImages.length);
-  }
+  const { index, step } = useHeroSlides();
   return <section className="hero" aria-labelledby="hero-heading">
-    {heroImages.map((image, position) => <Image key={image.src} src={image.src} alt={image.alt} aria-hidden={position !== index} fill preload={position === 0} loading={position === 0 ? undefined : 'eager'} sizes="100vw" quality={85} className={position === index ? 'hero-image is-active' : 'hero-image'} />)}
+    <HeroSlideImages index={index} />
     <div className="hero-shade" />
     <div className="container hero-inner">
       <div className="hero-copy">

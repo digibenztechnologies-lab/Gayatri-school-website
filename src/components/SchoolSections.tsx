@@ -5,6 +5,7 @@ import { images } from '@/data/images';
 import { facilities, notices } from '@/data/documents';
 import { school, values, wings } from '@/data/school';
 import { publishedPdf } from './Documents';
+import { MobileHeroSlides } from './HeroSlides';
 
 export function SectionsHeading({ label, title, copy }: { label?: string; title: string; copy?: string }) {
   return <header className="section-heading">
@@ -14,9 +15,10 @@ export function SectionsHeading({ label, title, copy }: { label?: string; title:
   </header>;
 }
 
-export function InnerHero({ title, image = images.campus, copy, className = '' }: { title: string; image?: string; copy?: string; className?: string }) {
+export function InnerHero({ title, image = images.campus, copy, className = '', mobileSlider = false }: { title: string; image?: string; copy?: string; className?: string; mobileSlider?: boolean }) {
   return <section className={`inner-hero ${className}`.trim()}>
     <Image src={image} alt="" fill sizes="100vw" className="inner-hero-image" preload />
+    {mobileSlider && <MobileHeroSlides />}
     <div className="inner-shade" />
     <div className="container inner-hero-content">
       <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
