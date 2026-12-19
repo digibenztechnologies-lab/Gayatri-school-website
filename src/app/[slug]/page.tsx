@@ -166,7 +166,7 @@ function Contact() {
 
 function Privacy() {
   return <article className="section container prose">
-    <h2>Admission enquiries</h2><p>The enquiry form prepares a draft in your browser. Its contents are sent to the school only when you send the draft from your email application. Use the form for parent or guardian contact information and the class you are interested in. Please keep identity documents and sensitive student information out of the message.</p>
+    <h2>Admission enquiries</h2><p>The enquiry form sends your submitted details to the school through Web3Forms. Use the form for parent or guardian contact information and the class you are interested in. Please keep identity documents and sensitive student information out of the message.</p>
     <h2>External links</h2><p>The directions link opens a third-party map service. That service applies its own privacy terms.</p>
     <h2>Privacy questions</h2><p>Contact the school office at <a href={`mailto:${school.email}`}>{school.email}</a>.</p>
   </article>;
