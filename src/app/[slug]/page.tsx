@@ -105,11 +105,10 @@ function Disclosure() {
   const general = [
     ['Official school name', school.officialName], ['School address', school.address],
     ['Establishment year', school.established],
-    ['Board information', school.boardVerified ? school.board : `${school.board} (school-supplied, verification pending)`],
-    ['Affiliation or recognition reference', school.referenceVerified ? school.reference : ''],
-    ['School code', school.code], ['UDISE+ code', school.udiseVerified ? school.udise : ''],
-    ['Recognition validity', school.recognitionValidity], ['Principal', school.principal],
-    ['Principal qualification', school.qualification], ['School contact number', school.phone],
+    ['Board information', school.board],
+    ['Affiliation number', school.reference],
+    ['School code', school.code], ['UDISE+ code', school.udise],
+    ['Principal', school.principal], ['School contact number', school.phone],
     ['Email address', school.email], ['Medium of instruction', school.medium], ['School category', school.category],
     ['Classes offered', school.grades],
   ].map(([label, value]) => ({ label, value }));
